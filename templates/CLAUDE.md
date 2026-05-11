@@ -51,3 +51,12 @@ The `superpowers`, `gstack`, and `ui-ux-pro-max` capabilities may be available i
 - Do not auto-install plugins.
 - Do not clone plugin repositories automatically.
 - Ask for explicit project-local instructions before relying on optional plugins.
+- Use `superpowers` for planning, TDD, code review, and finishing-branch workflows when the project explicitly enables it.
+- Use `ui-ux-pro-max` for UI/UX generation, design-system reasoning, and accessibility review when the project explicitly enables it.
+- Use `gstack` for product planning, engineering/design review, browser QA, security review, and shipping workflows when the project explicitly enables it.
+
+## gstack browser policy
+
+When gstack is available, use `/browse`, `/open-gstack-browser`, `/qa`, and `/setup-browser-cookies` with Chrome as the default browser target. Do not silently choose Arc, Brave, Edge, Firefox, Safari, or personal browser profiles.
+
+On public computers, do not import cookies and do not connect to a personal Chrome profile.

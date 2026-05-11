@@ -66,6 +66,22 @@ Forbidden by default:
 
 Legacy exceptions are allowed only when the target repository documents the exception in `AGENTS.md` or `CLAUDE.md` with reason, scope, and migration plan.
 
+## Third-party skills and bundle rule
+
+`skill-bundles/ai-dev-productivity/` is the recommended integration point for `superpowers`, `ui-ux-pro-max`, and `gstack`. The bundle may define policy, routing, adapters, install-impact metadata, and public-computer rules, but it must remain metadata-only in v1.
+
+Agents must not clone, vendor, install, or auto-bootstrap third-party skill repositories. Scripts must not write to `$HOME`, `~/.claude`, `~/.codex`, `~/.gstack`, `~/.config`, `~/.npm`, browser profiles, or credential stores. Scripts must not run automatic `npm install -g`.
+
+Routing defaults:
+
+- Use `superpowers` for non-trivial engineering tasks, systematic debugging, TDD, refactoring, and plan-first workflow.
+- Use `ui-ux-pro-max` before frontend implementation when a design system, landing page, dashboard, mobile UI, or visual direction is needed.
+- Use `gstack /plan-design-review` before frontend implementation when a UI plan exists.
+- Use `gstack /design-review` after implementation on a live site.
+- Use `gstack /review` or `gstack /ship` before PR merge if installed.
+
+Any workflow creating reports, screenshots, telemetry, context files, or commits requires explicit approval. Prefer Codex Cloud, GitHub Codespaces, or devcontainer for experiments. For gstack browser workflows, downstream guidance should default to Chrome / Chromium-compatible behavior and must not use personal browser profiles on public computers.
+
 ## Kubernetes, Argo, and pod-management rule
 
 Kubernetes, Argo CD, pod-management, k3s, and VS Code Kubernetes workflows are future work only. Do not implement Kubernetes manifests, Argo CD applications, pod editing flows, or cluster-management scripts in v1 unless explicitly requested by the user.

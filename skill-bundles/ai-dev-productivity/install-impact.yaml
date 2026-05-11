@@ -1,0 +1,58 @@
+version: 1
+status: metadata_only
+summary: Installation impact metadata for optional third-party skills. This file does not install anything.
+
+skills:
+  superpowers:
+    source_url: https://github.com/obra/superpowers
+    install_impact:
+      may_install_per_harness: true
+      may_use_harness_specific_plugin_or_skill_directories: true
+      examples:
+        - Claude Code plugin marketplace
+        - Codex plugin marketplace
+        - other upstream-supported harnesses
+      public_computer_default: do_not_install
+    risks:
+      - May write to harness-specific plugin or skill directories during upstream installation.
+      - May change agent behavior for future sessions in that harness.
+
+  gstack:
+    source_url: https://github.com/garrytan/gstack
+    install_impact:
+      may_write_session_artifacts: true
+      may_write_project_artifacts: true
+      may_write_report_artifacts: true
+      may_create_screenshots: true
+      may_create_commits_depending_on_workflow: true
+      default_browser_policy: chrome
+      public_computer_default: do_not_install
+    risks:
+      - Browser workflows may create screenshots or reports.
+      - Review or ship workflows may create project artifacts or commits depending on upstream behavior and user approval.
+      - Cookie or browser-profile workflows are unsafe on public computers.
+
+  ui-ux-pro-max:
+    source_url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    install_impact:
+      may_generate_assistant_specific_project_files: true
+      may_use_global_cli_installation_depending_on_install_method: true
+      may_require_node_npm: true
+      may_require_python3: true
+      public_computer_default: do_not_install
+    risks:
+      - CLI workflows may generate assistant-specific files in the target project.
+      - Some install methods use global CLI installation.
+      - Generated UI/UX guidance should be reviewed before implementation.
+
+global_safety:
+  no_automatic_install: true
+  no_automatic_clone: true
+  no_vendored_third_party_source: true
+  no_public_computer_global_install: true
+  explicit_approval_required_for:
+    - reports
+    - screenshots
+    - telemetry
+    - context files
+    - commits

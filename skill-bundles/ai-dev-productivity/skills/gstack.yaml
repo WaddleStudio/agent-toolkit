@@ -1,0 +1,58 @@
+id: gstack
+name: gstack
+source_url: https://github.com/garrytan/gstack
+integration_type: policy_routing_adapter_metadata
+vendored: false
+auto_install: false
+
+default_browser: chrome
+browser_policy:
+  default_target: chrome
+  compatible_runtime: chromium
+  do_not_use_personal_browser_profile_on_public_computers: true
+  do_not_import_cookies_on_public_computers: true
+
+use_for:
+  - plan_design_review_before_frontend_implementation
+  - design_review_after_live_site_implementation
+  - product_review
+  - engineering_review
+  - browser_qa
+  - security_review_when_available
+  - pre_merge_review
+  - ship_readiness
+
+commands:
+  before_frontend_implementation_when_ui_plan_exists: /plan-design-review
+  after_implementation_on_live_site: /design-review
+  pre_merge_review: /review
+  pre_merge_ship_check: /ship
+  browser_qa: /qa
+  browser_open: /open-gstack-browser
+  browse: /browse
+
+required_environment:
+  - git
+  - bun_v1_or_newer
+  - claude_code_or_codex_cli
+  - node_on_windows
+  - chrome_or_chromium_compatible_browser_workflow
+
+install_impact:
+  may_write_session_artifacts: true
+  may_write_project_artifacts: true
+  may_write_report_artifacts: true
+  may_create_screenshots: true
+  may_create_commits_depending_on_workflow: true
+
+safety:
+  public_computer_install: forbidden_by_default
+  writes_to_home_by_bundle: false
+  clone_by_bundle: false
+  automatic_cookie_import: forbidden
+  explicit_approval_required_for:
+    - reports
+    - screenshots
+    - telemetry
+    - context_files
+    - commits

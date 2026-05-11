@@ -1,0 +1,33 @@
+id: superpowers
+name: superpowers
+source_url: https://github.com/obra/superpowers
+integration_type: policy_routing_adapter_metadata
+vendored: false
+auto_install: false
+
+use_for:
+  - non_trivial_engineering_tasks
+  - systematic_debugging
+  - test_driven_development
+  - refactoring
+  - plan_first_workflow
+  - code_review_preparation
+
+routing_priority:
+  engineering_workflow: primary
+  frontend_visual_direction: secondary
+  pre_merge_shipping: secondary
+
+required_environment:
+  - target_agent_harness
+
+safety:
+  public_computer_install: forbidden_by_default
+  writes_to_home_by_bundle: false
+  clone_by_bundle: false
+  explicit_approval_required_for_artifacts: true
+
+fallback_if_unavailable:
+  - Follow plan-first workflow manually.
+  - Break work into reviewable steps.
+  - Run documented tests before handoff.

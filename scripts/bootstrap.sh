@@ -40,6 +40,8 @@ Dry-run plan for a future bootstrap:
 - validate Claude Code
 - copy templates into downstream projects
 - sync skills metadata
+- validate optional third-party skill prerequisites with scripts/skills-doctor.sh
+- print optional third-party manual install plans with scripts/skills-plan.sh
 
 Safety constraints in v1:
 - no packages are installed

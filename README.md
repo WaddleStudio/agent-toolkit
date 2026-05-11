@@ -109,7 +109,30 @@ templates/                Reusable downstream AGENTS.md, CLAUDE.md, and handoff 
 docs/                     Workflow, safety, Codex Cloud, uv, and future platform notes
 skills.lock.example       Metadata-only skill registry example
 tooling-rules.example.yaml Example hard tooling rules
+docs/THIRD_PARTY_SKILLS.md Third-party skills setup notes
+docs/SKILLS_STRATEGY.md Skill bundle strategy
+docs/SKILL_PORTABILITY.md Skill portability policy
+skill-bundles/ai-dev-productivity/ Workspace-local integrated skill bundle
 ```
+
+## Third-party skills and integrated skill bundle
+
+This toolkit uses [`skill-bundles/ai-dev-productivity/`](skill-bundles/ai-dev-productivity/) as the recommended integration point for `superpowers`, `ui-ux-pro-max`, and `gstack`. The bundle only integrates policy, routing, adapter, install-impact, and public-computer guidance. It does not clone, vendor, install, or auto-bootstrap third-party skill repositories in v1.
+
+Bundle routing summary:
+
+- `superpowers`: non-trivial engineering tasks, systematic debugging, TDD, refactoring, and plan-first workflow.
+- `ui-ux-pro-max`: frontend implementation that needs a design system, landing page, dashboard, mobile UI, or visual direction.
+- `gstack /plan-design-review`: before frontend implementation when a UI plan exists.
+- `gstack /design-review`: after implementation on a live site.
+- `gstack /review` or `gstack /ship`: before PR merge when gstack is installed.
+
+```bash
+scripts/skills-doctor.sh
+scripts/skills-plan.sh --tool all
+```
+
+Public computers still forbid global installs, automatic `npm install -g`, automatic third-party clones, and writes to `~/.claude`, `~/.codex`, `~/.gstack`, `~/.config`, `~/.npm`, or credential stores. See [`docs/SKILLS_STRATEGY.md`](docs/SKILLS_STRATEGY.md), [`docs/SKILL_PORTABILITY.md`](docs/SKILL_PORTABILITY.md), and [`docs/THIRD_PARTY_SKILLS.md`](docs/THIRD_PARTY_SKILLS.md).
 
 ## Future extension points only
 
@@ -117,9 +140,7 @@ The following areas are documented as future work and are not implemented in v1:
 
 - Multi-project side-project workspace orchestration.
 - Docker Compose shared runtime helpers.
-- k3s personal platform experiments.
-- Argo CD GitOps workflows.
-- VS Code Kubernetes extension and pod-management workflows.
-- kubectl context safety helpers.
+- More complete downstream template synchronization.
+- More complete per-project skill policy validation.
 
-No Kubernetes manifests, Argo CD applications, or pod-management scripts are included in v1. See [`docs/FUTURE_K8S_PLATFORM.md`](docs/FUTURE_K8S_PLATFORM.md).
+v1 remains focused on AI coding agent workflows, safety rules, public-computer usage, disposable workspaces, uv enforcement, and optional third-party skills documentation.
