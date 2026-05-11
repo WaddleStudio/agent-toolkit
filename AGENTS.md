@@ -4,7 +4,7 @@ These instructions apply to the entire repository.
 
 ## Repository purpose
 
-This repository is an agent workflow toolkit for safely bootstrapping, documenting, and governing AI coding agent usage across multiple repositories. It is not an application runtime platform, secrets manager, or production deployment system.
+This repository is an agent workflow toolkit for safely bootstrapping, documenting, and governing AI coding agent usage across multiple repositories. It is not an application runtime platform, secrets manager, production deployment system, or Kubernetes platform.
 
 ## Strict public-computer safety rules
 
@@ -81,3 +81,7 @@ Routing defaults:
 - Use `gstack /review` or `gstack /ship` before PR merge if installed.
 
 Any workflow creating reports, screenshots, telemetry, context files, or commits requires explicit approval. Prefer Codex Cloud, GitHub Codespaces, or devcontainer for experiments. For gstack browser workflows, downstream guidance should default to Chrome / Chromium-compatible behavior and must not use personal browser profiles on public computers.
+
+## Kubernetes, Argo, and pod-management rule
+
+Kubernetes, Argo CD, pod-management, k3s, and VS Code Kubernetes workflows are future work only. Do not implement Kubernetes manifests, Argo CD applications, pod editing flows, or cluster-management scripts in v1 unless explicitly requested by the user.

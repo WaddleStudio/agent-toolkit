@@ -39,3 +39,4 @@ Before merging a Codex Cloud PR, verify:
 - Python workflows use `uv` unless a documented legacy exception exists.
 - No global installs, credential-helper changes, or home-directory writes were introduced.
 - Tests and checks were run or limitations were documented.
+- Kubernetes, Argo CD, or pod-management support was not implemented unless explicitly requested.
