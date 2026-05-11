@@ -1,0 +1,70 @@
+name: ai-dev-productivity
+version: 1
+status: metadata_only
+summary: Integrated policy, routing, and adapter bundle for superpowers, gstack, and ui-ux-pro-max.
+
+scope:
+  type: workspace_local_skill_bundle
+  third_party_source: not_vendored
+  install_behavior: no_auto_install
+  clone_behavior: no_auto_clone
+  public_computer_safe_by_default: true
+
+sources:
+  superpowers: https://github.com/obra/superpowers
+  gstack: https://github.com/garrytan/gstack
+  ui-ux-pro-max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+
+skills:
+  - id: superpowers
+    metadata: skills/superpowers.yaml
+    role: engineering_workflow
+  - id: ui-ux-pro-max
+    metadata: skills/ui-ux-pro-max.yaml
+    role: product_design_workflow
+  - id: gstack
+    metadata: skills/gstack.yaml
+    role: planning_review_browser_qa_workflow
+
+routing:
+  source: routing.md
+  defaults:
+    non_trivial_engineering: superpowers
+    systematic_debugging: superpowers
+    tdd: superpowers
+    refactoring: superpowers
+    plan_first_workflow: superpowers
+    design_system_or_visual_direction_before_frontend: ui-ux-pro-max
+    frontend_plan_review_before_implementation: gstack:/plan-design-review
+    live_site_design_review_after_implementation: gstack:/design-review
+    pre_merge_review: gstack:/review
+    pre_merge_ship_check: gstack:/ship
+
+adapters:
+  claude: adapters/claude/CLAUDE_SNIPPET.md
+  codex: adapters/codex/AGENTS_SNIPPET.md
+  generic: adapters/generic/TOOL_ROUTING.md
+
+safety:
+  metadata_only_v1: true
+  no_vendored_third_party_source: true
+  no_global_install_on_public_computers: true
+  no_automatic_npm_global_install: true
+  no_automatic_third_party_clone: true
+  forbidden_writes:
+    - ~/.claude
+    - ~/.codex
+    - ~/.gstack
+    - ~/.config
+    - ~/.npm
+    - credential stores
+  explicit_approval_required_for:
+    - reports
+    - screenshots
+    - telemetry
+    - context files
+    - commits
+  preferred_experiment_environments:
+    - Codex Cloud
+    - GitHub Codespaces
+    - devcontainer

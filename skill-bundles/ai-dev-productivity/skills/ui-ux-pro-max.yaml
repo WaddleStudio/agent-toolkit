@@ -1,0 +1,42 @@
+id: ui-ux-pro-max
+name: ui-ux-pro-max
+source_url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+integration_type: policy_routing_adapter_metadata
+vendored: false
+auto_install: false
+
+use_before_frontend_implementation_when:
+  - design_system_needed
+  - landing_page_needed
+  - dashboard_needed
+  - mobile_ui_needed
+  - visual_direction_needed
+  - accessibility_guidance_needed
+  - responsive_layout_guidance_needed
+
+routing_priority:
+  frontend_visual_direction: primary
+  design_system_planning: primary
+  implementation_after_design_plan: advisory
+
+required_environment:
+  - node_for_cli_install_methods
+  - npm_for_cli_install_methods
+  - python3_for_some_design_search_scripts
+  - target_agent_harness
+
+install_impact:
+  may_generate_assistant_specific_project_files: true
+  may_use_global_cli_installation_depending_on_install_method: true
+
+safety:
+  public_computer_install: forbidden_by_default
+  no_automatic_npm_global_install: true
+  writes_to_home_by_bundle: false
+  clone_by_bundle: false
+  explicit_approval_required_for_generated_project_files: true
+
+fallback_if_unavailable:
+  - Produce a text-only design brief.
+  - Define typography, spacing, color, states, accessibility, and responsive behavior manually.
+  - Ask for design review before implementation.

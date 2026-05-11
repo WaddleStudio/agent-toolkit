@@ -8,6 +8,11 @@
 
 > Safety default: 本 toolkit 只準備 installation plan、usage guidance、environment checks 與 downstream template snippets。預設不會安裝、不會 clone third-party repositories、不會寫入 `$HOME`，也不會修改 global agent state。若要真的安裝，請在 trusted personal machine 上依照 upstream instructions 手動執行。
 
+
+## Recommended integration point
+
+Use `skill-bundles/ai-dev-productivity/` as the recommended workspace-local integration point for these three tools. The bundle defines policy, routing, adapters, install-impact metadata, and public-computer rules without cloning, vendoring, installing, or auto-bootstrapping upstream repositories.
+
 ## Public computer policy
 
 Public/shared computer workflow 預設不要安裝這三個工具：

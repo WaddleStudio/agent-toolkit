@@ -109,18 +109,29 @@ docs/                      Workflow, safety, Codex Cloud, uv, and future platfor
 skills.lock.example        Metadata-only skill registry example
 tooling-rules.example.yaml Example hard tooling rules
 docs/THIRD_PARTY_SKILLS.md Third-party skills setup notes
+docs/SKILLS_STRATEGY.md Skill bundle strategy
+docs/SKILL_PORTABILITY.md Skill portability policy
+skill-bundles/ai-dev-productivity/ Workspace-local integrated skill bundle
 ```
 
-## Third-party skills
+## Third-party skills 與 integrated skill bundle
 
-本 toolkit 也整理 `superpowers`、`ui-ux-pro-max` 與 `gstack` 的 manual installation、usage guidance、environment checklist 與 public-computer safety policy。預設不會自動安裝、不會 clone third-party repositories，也不會寫入 `$HOME`。
+本 toolkit 使用 [`skill-bundles/ai-dev-productivity/`](skill-bundles/ai-dev-productivity/) 作為 `superpowers`、`ui-ux-pro-max` 與 `gstack` 的建議整合點。這個 bundle 只在 policy、routing、adapter 層整合三個工具；v1 不 clone、不 vendor、不 install，也不 auto-bootstrap third-party skill repositories。
+
+Bundle routing summary：
+
+- `superpowers`：non-trivial engineering tasks、systematic debugging、TDD、refactoring、plan-first workflow。
+- `ui-ux-pro-max`：frontend implementation 前需要 design system、landing page、dashboard、mobile UI 或 visual direction 時使用。
+- `gstack /plan-design-review`：已有 UI plan 且準備 frontend implementation 前使用。
+- `gstack /design-review`：implementation 後有 live site 時使用。
+- `gstack /review` 或 `gstack /ship`：PR merge 前、且已安裝 gstack 時使用。
 
 ```bash
 scripts/skills-doctor.sh
 scripts/skills-plan.sh --tool all
 ```
 
-`gstack` browser workflow 在本 toolkit 中預設採用 Chrome / Chromium-compatible behavior；public computers 上不得匯入 cookies 或使用 personal browser profiles。詳見 [`docs/THIRD_PARTY_SKILLS.md`](docs/THIRD_PARTY_SKILLS.md)。
+Public computers 上仍禁止 global install、automatic `npm install -g`、automatic third-party clone，以及寫入 `~/.claude`、`~/.codex`、`~/.gstack`、`~/.config`、`~/.npm` 或 credential stores。詳見 [`docs/SKILLS_STRATEGY.md`](docs/SKILLS_STRATEGY.md)、[`docs/SKILL_PORTABILITY.md`](docs/SKILL_PORTABILITY.md) 與 [`docs/THIRD_PARTY_SKILLS.md`](docs/THIRD_PARTY_SKILLS.md)。
 
 ## Future extension points only
 
