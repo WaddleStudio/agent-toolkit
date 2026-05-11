@@ -1,0 +1,43 @@
+# skills.lock.example
+# Metadata only. This file does not install, clone, or enable skills.
+# Public-computer workflows should avoid global installation and should not persist agent state outside the active repository.
+
+skills:
+  - name: superpowers
+    type: agent_skill
+    source_url: https://github.com/obra/superpowers
+    purpose: Agentic software development methodology and composable skills for planning, TDD, review, and finishing development branches.
+    install_strategy: manual
+    auto_install: false
+    environment_tools:
+      - target agent host such as Claude Code, Codex CLI/App, Factory Droid, Gemini CLI, OpenCode, Cursor, or GitHub Copilot CLI
+    usage_summary: Use when installed for brainstorming, planning, TDD, code review, and finishing branch workflows.
+    notes: Do not auto-install or clone on public computers. Install separately per upstream-supported harness.
+  - name: ui-ux-pro-max
+    type: agent_skill
+    source_url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+    purpose: UI/UX design intelligence, design-system generation, style guidance, accessibility checks, and stack-specific UI guidance.
+    install_strategy: manual
+    auto_install: false
+    environment_tools:
+      - node
+      - npm
+      - python3
+      - target AI assistant host such as Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode, or compatible tools
+    usage_summary: Use for UI/UX generation, review, design-system reasoning, and design prompts when installed.
+    notes: CLI installation uses uipro-cli; avoid global installation in public-computer workflows.
+  - name: gstack
+    type: agent_skill
+    source_url: https://github.com/garrytan/gstack
+    purpose: Claude Code / Codex workflow stack for product planning, review, browser QA, security review, shipping, and learning workflows.
+    install_strategy: manual
+    auto_install: false
+    environment_tools:
+      - git
+      - bun v1.0+
+      - node on Windows
+      - Claude Code or Codex CLI / compatible agent host
+      - Chrome or Chromium-compatible browser workflow for browser QA
+    default_browser: chrome
+    usage_summary: Use slash commands such as /office-hours, /plan-ceo-review, /review, /qa, /browse, /open-gstack-browser, /cso, /ship, and /learn when installed.
+    notes: Browser workflows in this toolkit default to Chrome/Chromium-compatible behavior. Do not import cookies or use personal browser profiles on public computers.

@@ -1,0 +1,90 @@
+python:
+  enforcement: strict
+  package_manager: uv
+  required_commands:
+    install: uv sync
+    run_script: uv run python
+    test: uv run pytest
+    add_dependency: uv add
+    remove_dependency: uv remove
+    fastapi_dev: uv run uvicorn app.main:app --reload
+  forbidden_by_default:
+    - pip install -r requirements.txt
+    - pip install <package>
+    - python -m venv
+    - source .venv/bin/activate
+    - .venv\Scripts\Activate.ps1
+    - python script.py
+    - pytest
+  exceptions:
+    allowed_only_if_documented_in:
+      - AGENTS.md
+      - CLAUDE.md
+    required_fields:
+      - reason
+      - scope
+      - migration_plan
+
+javascript:
+  enforcement: project_defined
+  default_package_manager: npm
+  common_commands:
+    install: npm install
+    dev: npm run dev
+    build: npm run build
+    test: npm test
+
+java:
+  enforcement: project_defined
+  default_build_tool: maven
+  common_commands:
+    test: mvn test
+    package: mvn package
+
+
+third_party_skills:
+  enforcement: manual_only
+  auto_install: false
+  public_computer_policy:
+    global_install: forbidden
+    cookie_import: forbidden
+    browser_profile_access: forbidden
+  tools:
+    superpowers:
+      source_url: https://github.com/obra/superpowers
+      install_strategy: manual
+      environment_tools:
+        - target_agent_host
+      usage:
+        - planning
+        - tdd
+        - code_review
+        - finishing_branch
+    ui_ux_pro_max:
+      source_url: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+      install_strategy: manual
+      environment_tools:
+        - node
+        - npm
+        - python3
+        - target_agent_host
+      usage:
+        - ui_ux_generation
+        - design_system_generation
+        - accessibility_review
+    gstack:
+      source_url: https://github.com/garrytan/gstack
+      install_strategy: manual
+      default_browser: chrome
+      environment_tools:
+        - git
+        - bun
+        - node_on_windows
+        - claude_or_codex
+        - chrome_or_chromium
+      usage:
+        - product_planning
+        - engineering_review
+        - browser_qa
+        - security_review
+        - shipping_workflow
