@@ -1,0 +1,42 @@
+python:
+  enforcement: strict
+  package_manager: uv
+  required_commands:
+    install: uv sync
+    run_script: uv run python
+    test: uv run pytest
+    add_dependency: uv add
+    remove_dependency: uv remove
+    fastapi_dev: uv run uvicorn app.main:app --reload
+  forbidden_by_default:
+    - pip install -r requirements.txt
+    - pip install <package>
+    - python -m venv
+    - source .venv/bin/activate
+    - .venv\Scripts\Activate.ps1
+    - python script.py
+    - pytest
+  exceptions:
+    allowed_only_if_documented_in:
+      - AGENTS.md
+      - CLAUDE.md
+    required_fields:
+      - reason
+      - scope
+      - migration_plan
+
+javascript:
+  enforcement: project_defined
+  default_package_manager: npm
+  common_commands:
+    install: npm install
+    dev: npm run dev
+    build: npm run build
+    test: npm test
+
+java:
+  enforcement: project_defined
+  default_build_tool: maven
+  common_commands:
+    test: mvn test
+    package: mvn package

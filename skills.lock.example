@@ -1,0 +1,26 @@
+# skills.lock.example
+# Metadata only. This file does not install, clone, or enable skills.
+# Public-computer workflows should avoid global installation and should not persist agent state outside the active repository.
+
+skills:
+  - name: superpowers
+    type: agent_skill
+    source_url: https://github.com/example/superpowers
+    purpose: Optional enhanced agent workflow capability metadata placeholder.
+    install_strategy: manual
+    auto_install: false
+    notes: Do not auto-install or clone on public computers. Verify the real source before any manual installation.
+  - name: gstack
+    type: agent_skill
+    source_url: https://github.com/example/gstack
+    purpose: Optional stacked-workflow or git workflow capability metadata placeholder.
+    install_strategy: manual
+    auto_install: false
+    notes: Metadata only; no repository should be cloned by bootstrap scripts.
+  - name: ui-ux-pro-max
+    type: agent_skill
+    source_url: https://github.com/example/ui-ux-pro-max
+    purpose: Optional UI/UX review or generation capability metadata placeholder.
+    install_strategy: manual
+    auto_install: false
+    notes: Avoid global installation in public-computer workflows.
